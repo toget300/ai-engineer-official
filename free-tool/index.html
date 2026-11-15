@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>免費：3 分鐘產出你店的「常見問題罐頭回覆」＋省時試算｜順流</title>
+<meta name="description" content="選行業、填店名，立刻得到可複製貼上的客人常見問題回覆，並算出每週能省幾小時。不用註冊、資料不上傳。">
+<style>
+:root{--bg:#0f1b2d;--fg:#eef3f8;--ac:#4cc9b0;--card:#18283f}
+*{box-sizing:border-box}body{margin:0;font:17px/1.7 "Noto Sans TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:760px;margin:0 auto;padding:40px 20px}
+h1{font-size:1.9rem;line-height:1.3;margin:.2em 0}h2{color:var(--ac);margin-top:1.8em}
+.card{background:var(--card);border-radius:14px;padding:16px 20px;margin:12px 0}
+label{display:block;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #2b4062;background:#0f1b2d;color:var(--fg);font:inherit}
+.btn{background:var(--ac);color:#06241d;padding:12px 26px;border:0;border-radius:999px;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block;margin-top:14px}
+.copy{background:#2b4062;color:var(--fg);padding:4px 12px;font-size:.85rem;margin:0 0 0 8px}
+.reply{white-space:pre-wrap;background:#0f1b2d;border-radius:8px;padding:10px 12px;margin-top:6px}
+.big{font-size:1.5rem;color:var(--ac);font-weight:700}small{opacity:.7}.row{display:flex;gap:12px}.row>div{flex:1}
+#out{display:none}
+</style></head><body><main>
+<div style="color:var(--ac);letter-spacing:.1em">順流 SHUNLIU</div>
+<h1>客人同樣的問題，一天回三十次？<br>3 分鐘幫你備好現成回覆。</h1>
+<p>選你的行業、填店名，馬上得到一組可以複製貼到 LINE 的回覆，再算出你每週能省幾小時。免註冊，你填的內容只在你的手機或電腦上處理，不會上傳。</p>
+
+<div class="card">
+<label>行業</label>
+<select id="ind"></select>
+<label>店名／診所名</label><input id="name" placeholder="例：小美髮廊">
+<label>營業時間</label><input id="hours" placeholder="例：週二至週日 10:00–20:00，週一公休">
+<label>電話或訂位連結</label><input id="contact" placeholder="例：02-1234-5678">
+<div class="row"><div><label>每天大約被問幾次重複問題</label><input id="cnt" type="number" value="25" min="1"></div>
+<div><label>每次回覆約幾分鐘</label><input id="min" type="number" value="2" min="1"></div></div>
+<button class="btn" id="go">產生我的回覆</button>
+</div>
+
+<div id="out">
+<h2>你每週大約花在重複回覆的時間</h2>
+<div class="card"><span class="big" id="hrs"></span><br><span id="save"></span></div>
+<h2>可以直接複製的回覆</h2>
+<div id="list"></div>
+<h2>想要整套幫你做好？</h2>
+<div class="card">上面是通用版。完整報告會看你店實際的流程，找出最耗時的 3 件事，附做好的回覆、訂位表單與「今天就能做的第一步」。<br>
+早鳥 NT$1,990（正式 NT$4,900），不滿意全額退。<br>
+<a class="btn" href="https://shunliu.win/">預約完整診斷</a></div>
+<p><small>提醒：涉及醫療判斷、價格承諾、客訴的問題請轉真人，不要用罐頭回答。</small></p>
+</div>
+</main>
+<script>
+const D={
+"診所":[["營業時間","您好，【店名】看診時間：【營業時間】。"],["掛號","可電話【聯絡】掛號，初診請帶健保卡。"],["費用","健保給付部分依規定；自費項目請告訴我想了解的項目，我們為您說明。"],["改期","請於看診前 2 小時告知，我們幫您改時段。"],["病況／藥物（轉真人）","這部分需要醫護人員回覆，請撥【聯絡】，謝謝。"]],
+"美容美髮":[["預約","您好，這裡是【店名】。請告訴我想做的項目、希望日期與時段，設計師確認後會盡快回覆。營業時間：【營業時間】。"],["價目","價格依項目與髮長調整，請告訴我想做的項目，我幫您估大概區間，到店確認後報價。"],["改期","請於 24 小時前告知，臨時取消會影響其他客人，謝謝體諒。"],["客訴／客製（轉真人）","這部分讓設計師親自回覆您，請稍等或來電【聯絡】。"]],
+"餐廳":[["訂位","您好，【店名】訂位請提供：日期、時間、人數、姓名電話，我們確認後回覆。"],["營業與公休","營業時間：【營業時間】。"],["外帶","外帶請先來電【聯絡】訂購，約 30 分鐘可取。"],["過敏／素食","請告知需求，廚房會確認；無法保證完全無過敏原。"],["包場／團體（轉真人）","團體與包場請來電【聯絡】，由負責人與您確認。"]],
+"補習班":[["試聽","您好，【店名】可安排試聽，請告訴我孩子年級與科目、方便的時段。"],["上課時間","班級時間：【營業時間】，細節依年級而定，確認年級後回覆。"],["收費","費用依科目與堂數不同，請告訴我年級與科目，我們提供明細。"],["請假補課","請於上課前 3 小時告知，我們協助安排補課。"],["成績／個別狀況（轉真人）","這部分由導師回覆您，請稍候或來電【聯絡】。"]],
+"民宿":[["訂房","您好，【店名】訂房請提供：入住日期、天數、人數，我們確認空房後回覆。"],["入退房","入住與退房時間請見房型說明；詳細請來電【聯絡】。"],["取消","入住前 7 日可全額退，之後依規定。"],["交通停車","請告訴我您的出發地，我們提供路線與停車說明。"],["包棟／客製（轉真人）","包棟與客製行程由主人親自回覆，請來電【聯絡】。"]]
+};
+const ind=document.getElementById('ind');Object.keys(D).forEach(k=>ind.add(new Option(k,k)));
+const E=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+document.getElementById('go').onclick=()=>{
+ const v=id=>document.getElementById(id).value.trim();
+ const f=s=>s.replace('【店名】',v('name')||'本店').replace('【營業時間】',v('hours')||'（請填營業時間）').replace('【聯絡】',v('contact')||'（請填電話）');
+ const w=Math.round(+v('cnt')*+v('min')*7/60*10)/10, s=Math.round(w*0.7*10)/10;
+ document.getElementById('hrs').textContent='每週約 '+w+' 小時';
+ document.getElementById('save').textContent='用罐頭回覆大約能省 '+s+' 小時，一個月約 '+Math.round(s*4.3)+' 小時。（以七成問題可套用估算）';
+ document.getElementById('list').innerHTML=D[ind.value].map(([t,r],i)=>'<div class="card"><b>'+t+'</b><button class="btn copy" data-i="'+i+'">複製</button><div class="reply">'+E(f(r))+'</div></div>').join('');
+ document.querySelectorAll('.copy').forEach(b=>b.onclick=()=>{navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='已複製'});
+ document.getElementById('out').style.display='block';document.getElementById('out').scrollIntoView({behavior:'smooth'});
+};
+</script></body></html>
